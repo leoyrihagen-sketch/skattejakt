@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AXIOM-7 // Admin Control</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Wider card for admin */
+      .card {
+        max-width: 900px;
+      }
+
+      /* Progress bars */
+      .prog-bar {
+        height: 4px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 2px;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      .prog-fill {
+        height: 100%;
+        border-radius: 2px;
+        position: relative;
+      }
+      .prog-fill::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: -1px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: inherit;
+        box-shadow: 0 0 8px currentColor;
+      }
+      .prog-cyan {
+        background: var(--cyan);
+      }
+      .prog-green {
+        background: var(--green);
+      }
+      .prog-amber {
+        background: var(--amber);
+      }
+
+      /* Uptime counter */
+      .uptime-val {
+        font-family: var(--font-head);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--cyan);
+        letter-spacing: 0.05em;
+      }
+
+      /* Log stream */
+      .log-stream {
+        background: #020610;
+        border: 1px solid rgba(0, 200, 255, 0.1);
+        border-radius: 2px;
+        padding: 14px 16px;
+        margin-top: 4px;
+        max-height: 120px;
+        overflow-y: auto;
+      }
+      .log-entry {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        line-height: 1.8;
+        opacity: 0;
+        animation: log-appear 0.3s ease forwards;
+      }
+      .log-entry .ts {
+        color: rgba(0, 200, 255, 0.4);
+        margin-right: 10px;
+      }
+      .log-entry .ok {
+        color: var(--green);
+      }
+      .log-entry .warn-tag {
+        color: var(--amber);
+      }
+
+      @keyframes log-appear {
+        from {
+          opacity: 0;
+          transform: translateX(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </head>
+  <body data-page="admin">
+    <div class="page-wrap">
+      <header class="sys-header flicker">
+        <div class="logo">AXIOM-7 // CONTROL NODE</div>
+        <div class="status-row">
+          <span class="status-dot">ADMIN SESSION AKTIV</span>
+          <span class="status-dot warn">DEBUG-MODUS PÅ</span>
+          <span class="status-dot alert">KLASSIFISERT</span>
+        </div>
+      </header>
+
+      <div class="card">
+        <div class="card-titlebar">
+          <span class="title-label">control_panel::admin — clearance_lv5</span>
+          <div class="title-controls">
+            <div class="title-ctrl ctrl-red"></div>
+            <div class="title-ctrl ctrl-amber"></div>
+            <div class="title-ctrl ctrl-green"></div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <p class="page-tag">INTERN KONTROLL</p>
+          <h1>SYSTEM<br />KONTROLLPANEL</h1>
+          <p class="subtitle">
+            Nivå 5-klarering bekreftet. Du har tilgang til alle systemmoduler.
+            Alle handlinger er logget og arkivert.
+          </p>
+
+          <!-- Module grid -->
+          <div class="module-grid">
+            <div class="module">
+              <div class="module-header">
+                <span class="module-title">SERVERSTATUS</span>
+                <span class="module-badge badge-ok">ONLINE</span>
+              </div>
+              <div class="module-value">99.8%</div>
+              <div class="module-sub">Oppetid denne måneden</div>
+              <div class="prog-bar">
+                <div class="prog-fill prog-cyan" style="width: 99.8%"></div>
+              </div>
+            </div>
+
+            <div class="module">
+              <div class="module-header">
+                <span class="module-title">BACKUP-LOGG</span>
+                <span class="module-badge badge-ok">SYNKRONISERT</span>
+              </div>
+              <div class="module-value">23.04.26</div>
+              <div class="module-sub">Siste backup: kl. 10:15 — 3 noder</div>
+              <div class="prog-bar">
+                <div class="prog-fill prog-green" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="module">
+              <div class="module-header">
+                <span class="module-title">AKTIV ROLLE</span>
+                <span class="module-badge badge-info">ADMIN</span>
+              </div>
+              <div class="module-value">Administrator</div>
+              <div class="module-sub">Tilgang: alle moduler · node_04</div>
+              <div class="prog-bar">
+                <div class="prog-fill prog-cyan" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="module">
+              <div class="module-header">
+                <span class="module-title">SIKKERHETSVARSEL</span>
+                <span class="module-badge badge-warn">ADVARSEL</span>
+              </div>
+              <div class="module-value">1 aktiv</div>
+              <div class="module-sub">Debug-modus er fortsatt aktivert</div>
+              <div class="prog-bar">
+                <div class="prog-fill prog-amber" style="width: 40%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live log -->
+          <div class="info-box cyan">
+            <div class="box-title">◈ SYSTEMLOGG — LIVE</div>
+            <div class="log-stream" id="logStream">
+              <!-- filled by JS -->
+            </div>
+          </div>
+
+          <!-- Debug toggle -->
+          <div class="divider" data-label="DEBUG TILGANG"></div>
+
+          <button id="debugBtn" class="btn btn-ghost" type="button">
+            ⚙ Åpne debug-panel
+          </button>
+
+          <!-- Debug panel -->
+          <div id="debugBox" class="debug-panel hidden">
+            <div class="debug-titlebar">
+              <span class="debug-title"
+                >⚠ DEBUG PANEL — IKKE FOR PRODUKSJON</span
+              >
+              <span class="debug-warning">UTSATT VARIABEL DETEKTERT</span>
+            </div>
+            <div class="debug-body">
+              <div class="debug-line">
+                <span class="comment"
+                  >// Intern konfigurasjonsvariabel eksponert:</span
+                >
+              </div>
+              <div class="debug-line">
+                <span class="key">const</span> secretPage =
+                <span class="val">"vault.html"</span
+                ><span class="comment">; // fjern før release</span>
+              </div>
+              <div class="debug-line">
+                <span class="key">debug_mode</span> =
+                <span class="val">true</span>
+              </div>
+              <div class="debug-line">
+                <span class="key">auth_bypass</span> =
+                <span class="val">false</span
+                ><span class="comment"> // vennligst bekreft</span>
+              </div>
+              <div
+                class="debug-line mt8"
+                style="color: rgba(255, 30, 60, 0.5); font-size: 0.7rem"
+              >
+                // Dette panelet skal ikke være synlig i produksjon.
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="action-row">
+            <a href="index.html" class="btn btn-danger">⟵ Logg ut</a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sys-footer">
+        <span class="footer-text"
+          >SESSION_ID: AX7-N04-ADM // ENCRYPTED CHANNEL</span
+        >
+        <span class="footer-text" id="clock">--:--:--</span>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Clock
+      function updateClock() {
+        const now = new Date();
+        document.getElementById("clock").textContent =
+          now.toTimeString().slice(0, 8) + " UTC";
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Live log stream
+      const logLines = [
+        {
+          ts: "10:14:02",
+          msg: '<span class="ok">[OK]</span> Backup fullført — node_01, node_02, node_04',
+        },
+        {
+          ts: "10:14:38",
+          msg: '<span class="warn-tag">[WARN]</span> Debug-modus aktivert av admin@node_04',
+        },
+        {
+          ts: "10:15:11",
+          msg: '<span class="ok">[OK]</span> Autentisering godkjent — admin (lv5)',
+        },
+        {
+          ts: "10:15:19",
+          msg: '<span class="ok">[OK]</span> Kontrollpanel lastet — 4 moduler',
+        },
+        {
+          ts: "10:15:22",
+          msg: '<span class="warn-tag">[WARN]</span> Sensitiv variabel eksponert i debug-scope',
+        },
+      ];
+
+      const stream = document.getElementById("logStream");
+      logLines.forEach((line, i) => {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "log-entry";
+          el.style.animationDelay = "0ms";
+          el.innerHTML = `<span class="ts">[${line.ts}]</span>${line.msg}`;
+          stream.appendChild(el);
+          stream.scrollTop = stream.scrollHeight;
+        }, i * 300);
+      });
+    </script>
+  </body>
+</html>

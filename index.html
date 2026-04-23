@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AXIOM-7 // Secure Access</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-wrap">
+      <header class="sys-header">
+        <div class="logo">AXIOM-7 // SECURE TERMINAL</div>
+        <div class="status-row">
+          <span class="status-dot">SYSTEM ONLINE</span>
+          <span class="status-dot warn">AUTH REQUIRED</span>
+        </div>
+      </header>
+
+      <div class="card" id="loginCard">
+        <div class="card-body">
+          <p class="page-tag">ACCESS REQUIRED</p>
+          <h1>SECURE ACCESS<br />PORTAL</h1>
+          <p class="subtitle">
+            Identitetsgodkjenning nødvendig.
+            <br />
+            <span style="opacity: 0.4; font-size: 0.7rem">
+              // system logs available
+            </span>
+          </p>
+
+          <form id="loginForm">
+            <label for="username">Brukernavn</label>
+            <input type="text" id="username" required />
+
+            <label for="password">Passord</label>
+            <input type="password" id="password" required />
+
+            <button type="submit">⟶ INITIER TILGANG</button>
+          </form>
+
+          <p id="message" class="msg"></p>
+        </div>
+      </div>
+
+      <footer class="sys-footer">
+        <span class="footer-text">AXIOM-7 SECURE SYSTEMS</span>
+        <span class="footer-text" id="clock">--:--:--</span>
+      </footer>
+    </div>
+
+    <!-- vanlig login logikk -->
+    <script src="script.js"></script>
+    <script>
+      // klokke (beholdt fra før)
+      function updateClock() {
+        const now = new Date();
+        document.getElementById("clock").textContent = now
+          .toTimeString()
+          .slice(0, 8);
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
+  </body>
+</html>

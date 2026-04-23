@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AXIOM-7 // VAULT UNLOCKED</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Green theme for vault */
+      body::after {
+        background: radial-gradient(
+          ellipse,
+          rgba(0, 255, 136, 0.1) 0%,
+          transparent 70%
+        );
+      }
+
+      /* Glitch text effect on headline */
+      h1 {
+        text-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+        animation: glitch 6s infinite;
+      }
+      @keyframes glitch {
+        0%,
+        90%,
+        100% {
+          text-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+          transform: none;
+        }
+        91% {
+          text-shadow:
+            -2px 0 var(--red),
+            2px 0 var(--cyan);
+          transform: skewX(-1deg);
+        }
+        92% {
+          text-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+          transform: none;
+        }
+        93% {
+          text-shadow:
+            2px 0 var(--red),
+            -2px 0 var(--cyan);
+          transform: skewX(1deg);
+        }
+        94% {
+          text-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+          transform: none;
+        }
+      }
+
+      /* Unlock reveal animation */
+      .unlock-seq {
+        margin-bottom: 28px;
+      }
+      .unlock-line {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--green);
+        line-height: 1.9;
+        opacity: 0;
+        animation: reveal-line 0.3s ease forwards;
+      }
+      .unlock-line .dim {
+        color: var(--text-dim);
+      }
+      .unlock-line .check {
+        color: var(--green);
+      }
+      .unlock-line.done::before {
+        content: "✓ ";
+      }
+      .unlock-line.process::before {
+        content: "⟶ ";
+        color: var(--cyan);
+      }
+
+      @keyframes reveal-line {
+        from {
+          opacity: 0;
+          transform: translateX(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Redacted text effect */
+      .redacted {
+        background: var(--text-dim);
+        color: var(--text-dim);
+        border-radius: 1px;
+        padding: 0 2px;
+        user-select: none;
+      }
+
+      /* Code display */
+      .vault-code-display {
+        text-align: center;
+        padding: 24px;
+        background: rgba(0, 255, 136, 0.04);
+        border: 1px solid rgba(0, 255, 136, 0.2);
+        border-radius: 2px;
+        margin: 20px 0;
+      }
+
+      .code-label {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.2em;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .code-value {
+        font-family: var(--font-head);
+        font-size: 1.6rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        color: var(--green);
+        text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+      }
+
+      .code-sub {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--text-dim);
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body data-page="vault">
+    <div class="page-wrap">
+      <header class="sys-header flicker">
+        <div class="logo">AXIOM-7 // VAULT ACCESS</div>
+        <div class="status-row">
+          <span class="status-dot">VAULT ULÅST</span>
+          <span class="status-dot">KRYPTERING FJERNET</span>
+        </div>
+      </header>
+
+      <div class="card green-accent">
+        <div class="card-titlebar">
+          <span class="title-label">vault::classified_db — encryption_off</span>
+          <div class="title-controls">
+            <div class="title-ctrl ctrl-red"></div>
+            <div class="title-ctrl ctrl-amber"></div>
+            <div class="title-ctrl ctrl-green"></div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="unlock-seq" id="unlockSeq">
+            <div class="unlock-line done" style="animation-delay: 0.1s">
+              Autentisering verifisert
+            </div>
+            <div class="unlock-line done" style="animation-delay: 0.4s">
+              256-bit kryptering fjernet
+            </div>
+            <div class="unlock-line done" style="animation-delay: 0.7s">
+              Tilgangsnivå: <span class="check">UBEGRENSET</span>
+            </div>
+            <div class="unlock-line process" style="animation-delay: 1s">
+              Viser klassifisert innhold...
+            </div>
+          </div>
+
+          <p class="page-tag">SKJULT VERDI FUNNET</p>
+          <h1>VAULT ACCESS<br />GRANTED</h1>
+          <p class="subtitle">
+            Du fant den digitale skatten. Klassifisert data er nå tilgjengelig.
+          </p>
+
+          <div class="vault-lock">
+            <div class="lock-icon">🔓</div>
+          </div>
+
+          <div class="vault-code-display">
+            <div class="code-label">↳ primær tilgangskode</div>
+            <div class="code-value">BLACK-VAULT-19</div>
+            <div class="code-sub">Kode autentisert · 23.04.2026 · node_04</div>
+          </div>
+
+          <div class="vault-data">
+            <div class="data-row">
+              <span class="dk">KLASSIFISERING</span>
+              <span class="dv">TOPP HEMMELIG</span>
+            </div>
+            <div class="data-row">
+              <span class="dk">MELDING</span>
+              <span class="dv">Gratulerer — du kom deg gjennom systemet.</span>
+            </div>
+            <div class="data-row">
+              <span class="dk">INNHOLD-TYPE</span>
+              <span class="dv">DIGITAL SKATTEJAKT // KOMPLETT</span>
+            </div>
+            <div class="data-row">
+              <span class="dk">ARKIV-ID</span>
+              <span class="dv"
+                >AX7-<span class="redacted">XXXXX</span>-V19</span
+              >
+            </div>
+          </div>
+
+          <div class="greeting-box mt16">
+            <div class="box-title">
+              ◈ DELT SYSTEMBOARD —
+              <span style="color: var(--text-dim); font-size: 0.6rem">
+                ETTERLAT SPOR I DET DELTE ARKIVET
+              </span>
+            </div>
+
+            <p
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.75rem;
+                color: var(--text-dim);
+                line-height: 1.6;
+                margin-top: 10px;
+              "
+            >
+              Besøkende kan tegne, skrive og legge igjen spor i det delte
+              boardet. Trykk på knappen under for å åpne det.
+            </p>
+
+            <a
+              href="https://draw.chat/dc2q5mrk3yz85kplxpr2a4jkrwphb7:mccjj46bz0am6gmm1sw9ki75gpn6fx53tqzm"
+              target="_blank"
+              class="btn btn-ghost"
+              style="margin-top: 12px"
+            >
+              ⟶ ÅPNE DELT BOARD
+            </a>
+          </div>
+
+          <div class="action-row">
+            <a href="index.html" class="btn btn-ghost">⟵ Tilbake til start</a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sys-footer">
+        <span class="footer-text"
+          >VAULT_SESSION: ACTIVE // ALL ACCESS GRANTED</span
+        >
+        <span class="footer-text" id="clock">--:--:--</span>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      function updateClock() {
+        const now = new Date();
+        document.getElementById("clock").textContent =
+          now.toTimeString().slice(0, 8) + " UTC";
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
+  </body>
+</html>
